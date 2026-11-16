@@ -16,7 +16,7 @@ class ItemModel extends Model
     }
     public function listar(): array
     {
-        $sql = "SELECT * FROM leituras ORDER BY preco DESC";
+        $sql = "SELECT * FROM itens ORDER BY preco DESC";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
