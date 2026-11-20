@@ -16,20 +16,16 @@ class UsuarioController extends Controller
         $sucesso = $_SESSION['sucesso_cadastro'] ?? '';
         unset($_SESSION['erros_cadastro'], $_SESSION['campos_cadastro'], $_SESSION['sucesso_cadastro']);
 
-        $csrf = $_SESSION['csrf_cadastro'] ??= bin2hex(random_bytes(32));
-
-        $this->render('cadastro', compact('erros', 'campos', 'sucesso', 'csrf'));
+        $this->render('cadastro', [
+            'erros' => $erros,
+            'campos' => $campos,
+            'sucesso' => $sucesso,
+        ]);
     }
 
     public function registrar(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->redirecionar('cadastro');
-        }
-
-        $csrf = (string) filter_input(INPUT_POST, 'csrf');
-        if (!isset($_SESSION['csrf_cadastro']) || !hash_equals($_SESSION['csrf_cadastro'], $csrf)) {
-            $_SESSION['erros_cadastro'] = ['Abra o formulário de cadastro e tente novamente.'];
             $this->redirecionar('cadastro');
         }
 
@@ -46,7 +42,7 @@ class UsuarioController extends Controller
             $erros[] = 'Informe um e-mail válido.';
         } elseif ($senha !== $confirmacao) {
             $erros[] = 'As senhas devem ser iguais.';
-        } elseif (strlen($senha) > 72 || str_contains($senha, "\0")) {
+        } elseif (strlen($senha) > 72 || strpos($senha, "\0") !== false) {
             $erros[] = 'Informe uma senha válida de até 72 bytes.';
         }
 
@@ -58,7 +54,6 @@ class UsuarioController extends Controller
                     $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
                     $this->usuarioModel->cadastrar($nome, $email, $senhaHash, 'cliente');
 
-                    unset($_SESSION['csrf_cadastro']);
                     $_SESSION['sucesso_cadastro'] = 'Cadastro realizado. Você já pode entrar.';
                     $this->redirecionar('cadastro');
                 }
@@ -70,5 +65,92 @@ class UsuarioController extends Controller
         $_SESSION['erros_cadastro'] = $erros;
         $_SESSION['campos_cadastro'] = ['nome' => $nome, 'email' => $email];
         $this->redirecionar('cadastro');
+    }
+
+    public function login(): void
+    {
+        $erro = $_SESSION['erro_login'] ?? '';
+        $email = $_SESSION['email_login'] ?? '';
+        unset($_SESSION['erro_login'], $_SESSION['email_login']);
+
+        $this->render('login', [
+            'erro' => $erro,
+            'email' => $email,
+        ]);
+    }
+
+    public function autenticar(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->redirecionar('login');
+        }
+
+        $email = trim((string) filter_input(INPUT_POST, 'email'));
+        $senha = (string) filter_input(INPUT_POST, 'senha');
+
+        if (
+            filter_var($email, FILTER_VALIDATE_EMAIL)
+            && $senha !== ''
+            && strlen($senha) <= 72
+            && strpos($senha, "\0") === false
+        ) {
+            try {
+                $usuario = $this->usuarioModel->autenticar($email, $senha);
+
+                if (
+                    $usuario
+                    && ($usuario['tipo'] === 'cliente' || $usuario['tipo'] === 'admin')
+                    && session_regenerate_id(true)
+                ) {
+                    $_SESSION['usuario_id'] = $usuario['id'];
+                    $_SESSION['usuario_nome'] = $usuario['nome'];
+                    $_SESSION['usuario_perfil'] = $usuario['tipo'];
+
+                    $this->redirecionar('home');
+                }
+            } catch (PDOException $e) {
+                error_log($e->getMessage());
+            }
+        }
+
+        $_SESSION['erro_login'] = 'Não foi possível entrar. Confira o e-mail e a senha.';
+        $_SESSION['email_login'] = $email;
+        $this->redirecionar('login');
+    }
+
+    public function home(): void
+    {
+        $this->exigirLogin();
+
+        $this->render('home', [
+            'nome' => $_SESSION['usuario_nome'],
+            'perfil' => $_SESSION['usuario_perfil'],
+        ]);
+    }
+
+    public function logout(): void
+    {
+        $this->exigirLogin();
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->redirecionar('home');
+        }
+
+        $_SESSION = [];
+        if (ini_get('session.use_cookies')) {
+            $cookie = session_get_cookie_params();
+            setcookie(
+                session_name(),
+                '',
+                time() - 3600,
+                $cookie['path'],
+                $cookie['domain'],
+                $cookie['secure'],
+                $cookie['httponly']
+            );
+        }
+        session_destroy();
+
+        $this->redirecionar('login');
     }
 }

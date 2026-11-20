@@ -21,8 +21,6 @@
     <?php endif; ?>
 
     <form method="post" action="index.php?acao=registrar">
-        <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrf) ?>">
-
         <p>
             <label for="nome">Nome</label>
             <input id="nome" name="nome" type="text" value="<?= htmlspecialchars($campos['nome'] ?? '') ?>" required>
