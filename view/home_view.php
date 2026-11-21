@@ -24,166 +24,7 @@ $perfilExibicao = htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8');
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     >
 
-    <style>
-        :root {
-            --verde-escuro: #17231D;
-            --verde-principal: #B9F36A;
-            --verde-hover: #A5DF55;
-            --fundo: #F4F6F1;
-            --texto: #25332A;
-            --cinza: #788279;
-        }
-
-        body {
-            background-color: var(--fundo);
-            color: var(--texto);
-            font-family: Arial, Helvetica, sans-serif;
-            min-height: 100vh;
-        }
-
-        .navbar-fitness {
-            background-color: var(--verde-escuro);
-        }
-
-        .marca {
-            color: var(--verde-principal);
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: -1px;
-        }
-
-        .marca:hover {
-            color: var(--verde-principal);
-        }
-
-        .btn-sair {
-            border: 1px solid rgba(255,255,255,.5);
-            color: white;
-            border-radius: 50px;
-            padding: 8px 20px;
-        }
-
-        .btn-sair:hover {
-            background-color: var(--verde-principal);
-            border-color: var(--verde-principal);
-            color: var(--verde-escuro);
-        }
-
-        .hero {
-            background-color: var(--verde-escuro);
-            color: white;
-            border-radius: 0 0 30px 30px;
-            padding: 55px 0 50px;
-        }
-
-        .hero h1 {
-            font-weight: 800;
-            letter-spacing: -1px;
-        }
-
-        .destaque {
-            color: var(--verde-principal);
-        }
-
-        .perfil-badge {
-            display: inline-block;
-            background-color: rgba(185, 243, 106, .15);
-            color: var(--verde-principal);
-            border: 1px solid rgba(185, 243, 106, .4);
-            border-radius: 50px;
-            padding: 7px 15px;
-            font-size: .85rem;
-            text-transform: capitalize;
-        }
-
-        .conteudo {
-            margin-top: 0;
-            padding-top: 40px;
-            padding-bottom: 60px;
-        }
-
-        .secao-titulo {
-            font-weight: 800;
-            color: var(--verde-escuro);
-        }
-
-        .card-funcionalidade {
-            background: white;
-            border: none;
-            border-radius: 20px;
-            padding: 28px;
-            height: 100%;
-            box-shadow: 0 5px 25px rgba(23, 35, 29, .06);
-            transition: transform .2s ease, box-shadow .2s ease;
-        }
-
-        .card-funcionalidade:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(23, 35, 29, .12);
-        }
-
-        .icone-card {
-            width: 58px;
-            height: 58px;
-            background-color: #EDF7DF;
-            color: #426C22;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.7rem;
-            margin-bottom: 22px;
-        }
-
-        .card-funcionalidade h3 {
-            font-size: 1.2rem;
-            font-weight: 750;
-            color: var(--verde-escuro);
-        }
-
-        .card-funcionalidade p {
-            color: var(--cinza);
-            font-size: .95rem;
-            min-height: 48px;
-        }
-
-        .btn-acessar {
-            background-color: var(--verde-principal);
-            color: var(--verde-escuro);
-            border: none;
-            border-radius: 50px;
-            font-weight: 700;
-            padding: 10px 20px;
-            text-decoration: none;
-            display: inline-block;
-            transition: background-color .2s ease;
-        }
-
-        .btn-acessar:hover {
-            background-color: var(--verde-hover);
-            color: var(--verde-escuro);
-        }
-
-        .rodape {
-            color: var(--cinza);
-            font-size: .85rem;
-            padding: 20px 0;
-        }
-
-        @media (max-width: 576px) {
-            .hero {
-                padding: 40px 0 40px;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .card-funcionalidade {
-                padding: 23px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/estilo.css">
 </head>
 
 <body>
@@ -208,7 +49,7 @@ $perfilExibicao = htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8');
     </nav>
 
     <!-- Boas-vindas -->
-    <section class="hero">
+    <section class="hero hero-home">
         <div class="container">
 
             <span class="perfil-badge mb-3">
@@ -234,7 +75,7 @@ $perfilExibicao = htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8');
     </section>
 
     <!-- Funcionalidades -->
-    <main class="container conteudo">
+    <main class="container conteudo conteudo-home">
 
         <div class="mb-4">
             <h2 class="secao-titulo">Seu painel</h2>
@@ -258,7 +99,7 @@ $perfilExibicao = htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8');
 
                         <h3>Catálogo de atividades</h3>
 
-                        <p>
+                        <p class="descricao">
                             Explore as atividades disponíveis,
                             consulte preços e conheça as modalidades.
                         </p>
@@ -282,7 +123,7 @@ $perfilExibicao = htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8');
 
                         <h3>Minhas solicitações</h3>
 
-                        <p>
+                        <p class="descricao">
                             Consulte suas solicitações e acompanhe
                             os respectivos status.
                         </p>
@@ -308,7 +149,7 @@ $perfilExibicao = htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8');
 
                         <h3>Gerenciar atividades</h3>
 
-                        <p>
+                        <p class="descricao">
                             Cadastre, consulte, edite e exclua
                             as atividades disponíveis.
                         </p>
@@ -332,7 +173,7 @@ $perfilExibicao = htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8');
 
                         <h3>Gerenciar solicitações</h3>
 
-                        <p>
+                        <p class="descricao">
                             Visualize as solicitações dos clientes
                             e atualize seus status.
                         </p>
