@@ -1,4 +1,3 @@
-
 <?php
 
 class ItemController extends Controller
@@ -175,19 +174,16 @@ class ItemController extends Controller
 
     public function catalogo(): void
     {
-        $this->exigirPerfil('cliente');
-
         $itens = $this->itemModel->listar();
 
         $this->render('catalogo_itens', [
-            'itens' => $itens
+            'itens' => $itens,
+            'logado' => isset($_SESSION['usuario_id'])
         ]);
     }
 
     public function detalhes(): void
     {
-        $this->exigirPerfil('cliente');
-
         $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
         if (!$id || $id < 1) {
@@ -210,7 +206,8 @@ class ItemController extends Controller
         }
 
         $this->render('detalhes_item', [
-            'item' => $itemEncontrado
+            'item' => $itemEncontrado,
+            'logado' => isset($_SESSION['usuario_id'])
         ]);
     }
 }

@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -29,7 +28,7 @@ $solicitacaoController = new SolicitacaoController($pdo);
 
 
 // Identificar ação solicitada
-$acao = $_GET['acao'] ?? 'login';
+$acao = $_GET['acao'] ?? 'catalogo';
 
 // Definição de rotas
 switch ($acao) {

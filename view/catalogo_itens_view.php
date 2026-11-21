@@ -18,12 +18,19 @@
                 FITNESS HUB
             </a>
 
-            <form method="post" action="index.php?acao=logout">
-                <button type="submit" class="btn btn-sair">
-                    <i class="bi bi-box-arrow-right me-1"></i>
-                    Sair
-                </button>
-            </form>
+            <?php if ($logado): ?>
+                <form method="post" action="index.php?acao=logout">
+                    <button type="submit" class="btn btn-sair">
+                        <i class="bi bi-box-arrow-right me-1"></i>
+                        Sair
+                    </button>
+                </form>
+            <?php else: ?>
+                <a href="index.php?acao=login" class="btn btn-sair">
+                    <i class="bi bi-box-arrow-in-right me-1"></i>
+                    Entrar
+                </a>
+            <?php endif; ?>
         </div>
     </nav>
 

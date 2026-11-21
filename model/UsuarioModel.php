@@ -1,6 +1,4 @@
 <?php
-require_once __DIR__ . '/Model.php';
-
 class UsuarioModel extends Model
 {
     public function buscarPorEmail(string $email): array|false

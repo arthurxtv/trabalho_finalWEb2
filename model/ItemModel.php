@@ -1,6 +1,4 @@
 <?php
-require_once __DIR__ . '/Model.php';
-
 class ItemModel extends Model
 {
     public function cadastrar(string $atividade, string $modalidade, int $vagas, float $preco): void
