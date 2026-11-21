@@ -10,99 +10,156 @@ unset($_SESSION['sucesso_item'], $_SESSION['erro_item']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerenciar itens</title>
+    <title>Fitness Hub | Gerenciar itens</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 
-    <h1>Gerenciar itens</h1>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-fitness">
+        <div class="container py-2">
+            <a class="navbar-brand marca" href="index.php?acao=home">
+                <i class="bi bi-activity"></i>
+                FITNESS HUB
+            </a>
 
-    <p>
-        <a href="index.php?acao=home">Voltar ao início</a>
-    </p>
+            <form method="post" action="index.php?acao=logout">
+                <button type="submit" class="btn btn-sair">
+                    <i class="bi bi-box-arrow-right me-1"></i>
+                    Sair
+                </button>
+            </form>
+        </div>
+    </nav>
 
-    <?php if ($sucesso !== ''): ?>
-        <p style="color: green;">
-            <?= htmlspecialchars($sucesso, ENT_QUOTES, 'UTF-8') ?>
+    <section class="hero hero-pagina">
+        <div class="container">
+            <a class="link-voltar" href="index.php?acao=home">
+                <i class="bi bi-arrow-left"></i> Voltar ao início
+            </a>
+
+            <h1 class="mt-3">
+                Gerenciar <span class="destaque">itens</span>
+            </h1>
+
+            <p class="text-white-50 mb-0">
+                Cadastre, edite e exclua as atividades.
+            </p>
+        </div>
+    </section>
+
+    <main class="container conteudo">
+
+        <?php if ($sucesso !== ''): ?>
+            <div class="alerta alerta-sucesso">
+                <?= htmlspecialchars($sucesso, ENT_QUOTES, 'UTF-8') ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if ($erro !== ''): ?>
+            <div class="alerta alerta-erro">
+                <?= htmlspecialchars($erro, ENT_QUOTES, 'UTF-8') ?>
+            </div>
+        <?php endif; ?>
+
+        <div class="mb-4">
+            <a href="index.php?acao=novo_item" class="btn-acessar">
+                <i class="bi bi-plus-lg me-1"></i>
+                Cadastrar novo item
+            </a>
+        </div>
+
+        <?php if (empty($itens)): ?>
+
+            <div class="card-box vazio">
+                <i class="bi bi-gear"></i>
+                Nenhum item cadastrado.
+            </div>
+
+        <?php else: ?>
+
+            <div class="tabela-wrapper">
+                <div class="table-responsive">
+                    <table class="table tabela-fitness align-middle">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Atividade</th>
+                                <th>Modalidade</th>
+                                <th>Vagas</th>
+                                <th>Preço</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <?php foreach ($itens as $item): ?>
+                                <tr>
+                                    <td><?= (int) $item['id'] ?></td>
+
+                                    <td>
+                                        <?= htmlspecialchars($item['atividade'], ENT_QUOTES, 'UTF-8') ?>
+                                    </td>
+
+                                    <td>
+                                        <span class="badge-modalidade">
+                                            <?= htmlspecialchars($item['modalidade'], ENT_QUOTES, 'UTF-8') ?>
+                                        </span>
+                                    </td>
+
+                                    <td><?= (int) $item['vagas'] ?></td>
+
+                                    <td>
+                                        R$ <?= number_format((float) $item['preco'], 2, ',', '.') ?>
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-2 align-items-center">
+                                            <a
+                                                class="btn-secundario btn-pequeno"
+                                                href="index.php?acao=editar_item&id=<?= (int) $item['id'] ?>"
+                                            >
+                                                <i class="bi bi-pencil me-1"></i>Editar
+                                            </a>
+
+                                            <form
+                                                method="post"
+                                                action="index.php?acao=excluir_item"
+                                                onsubmit="return confirm('Deseja realmente excluir este item?');"
+                                            >
+                                                <input
+                                                    type="hidden"
+                                                    name="id"
+                                                    value="<?= (int) $item['id'] ?>"
+                                                >
+
+                                                <button type="submit" class="btn-perigo">
+                                                    <i class="bi bi-trash me-1"></i>Excluir
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        <?php endif; ?>
+
+    </main>
+
+    <footer class="container text-center rodape">
+        <p class="mb-0">
+            Fitness Hub &copy; <?= date('Y') ?>.
+            Todos os direitos reservados.
         </p>
-    <?php endif; ?>
+    </footer>
 
-    <?php if ($erro !== ''): ?>
-        <p style="color: red;">
-            <?= htmlspecialchars($erro, ENT_QUOTES, 'UTF-8') ?>
-        </p>
-    <?php endif; ?>
-
-    <p>
-        <a href="index.php?acao=novo_item">Cadastrar novo item</a>
-    </p>
-
-    <?php if (empty($itens)): ?>
-
-        <p>Nenhum item cadastrado.</p>
-
-    <?php else: ?>
-
-        <table border="1" cellpadding="8" cellspacing="0">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Atividade</th>
-                    <th>Modalidade</th>
-                    <th>Vagas</th>
-                    <th>Preço</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <?php foreach ($itens as $item): ?>
-                    <tr>
-                        <td>
-                            <?= (int) $item['id'] ?>
-                        </td>
-
-                        <td>
-                            <?= htmlspecialchars($item['atividade'], ENT_QUOTES, 'UTF-8') ?>
-                        </td>
-
-                        <td>
-                            <?= htmlspecialchars($item['modalidade'], ENT_QUOTES, 'UTF-8') ?>
-                        </td>
-
-                        <td>
-                            <?= (int) $item['vagas'] ?>
-                        </td>
-
-                        <td>
-                            R$ <?= number_format((float) $item['preco'], 2, ',', '.') ?>
-                        </td>
-
-                        <td>
-                            <a href="index.php?acao=editar_item&id=<?= (int) $item['id'] ?>">
-                                Editar
-                            </a>
-
-                            <form
-                                method="post"
-                                action="index.php?acao=excluir_item"
-                                style="display: inline;"
-                                onsubmit="return confirm('Deseja realmente excluir este item?');"
-                            >
-                                <input
-                                    type="hidden"
-                                    name="id"
-                                    value="<?= (int) $item['id'] ?>"
-                                >
-
-                                <button type="submit">Excluir</button>
-                            </form>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-
-    <?php endif; ?>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

@@ -3,44 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro</title>
+    <title>Fitness Hub | Cadastro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
-    <h1>Cadastro</h1>
+<body class="auth-body">
 
-    <?php if ($sucesso !== ''): ?>
-        <p><?= htmlspecialchars($sucesso) ?></p>
-    <?php endif; ?>
+    <div class="auth-card">
 
-    <?php if ($erros !== []): ?>
-        <ul>
-            <?php foreach ($erros as $erro): ?>
-                <li><?= htmlspecialchars($erro) ?></li>
-            <?php endforeach; ?>
-        </ul>
-    <?php endif; ?>
+        <div class="text-center mb-4">
+            <span class="marca"><i class="bi bi-activity"></i> FITNESS HUB</span>
+            <h1 class="mt-3">Crie sua conta</h1>
+            <p class="text-secondary mb-0">Preencha os dados para se cadastrar.</p>
+        </div>
 
-    <form method="post" action="index.php?acao=registrar">
-        <p>
-            <label for="nome">Nome</label>
-            <input id="nome" name="nome" type="text" value="<?= htmlspecialchars($campos['nome'] ?? '') ?>" required>
+        <?php if ($sucesso !== ''): ?>
+            <div class="alerta alerta-sucesso">
+                <?= htmlspecialchars($sucesso) ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if ($erros !== []): ?>
+            <div class="alerta alerta-erro">
+                <ul class="mb-0 ps-3">
+                    <?php foreach ($erros as $erro): ?>
+                        <li><?= htmlspecialchars($erro) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
+
+        <form method="post" action="index.php?acao=registrar">
+            <div class="mb-3">
+                <label class="form-label" for="nome">Nome</label>
+                <input class="form-control" id="nome" name="nome" type="text" value="<?= htmlspecialchars($campos['nome'] ?? '') ?>" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="email">E-mail</label>
+                <input class="form-control" id="email" name="email" type="email" value="<?= htmlspecialchars($campos['email'] ?? '') ?>" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="senha">Senha</label>
+                <input class="form-control" id="senha" name="senha" type="password" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label" for="confirmar_senha">Confirme a senha</label>
+                <input class="form-control" id="confirmar_senha" name="confirmar_senha" type="password" required>
+            </div>
+
+            <button type="submit" class="btn-acessar w-100">
+                Cadastrar
+                <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+            <a class="auth-link" href="index.php?acao=login">
+                <i class="bi bi-arrow-left"></i> Voltar para o login
+            </a>
         </p>
-        <p>
-            <label for="email">E-mail</label>
-            <input id="email" name="email" type="email" value="<?= htmlspecialchars($campos['email'] ?? '') ?>" required>
-        </p>
-        <p>
-            <label for="senha">Senha</label>
-            <input id="senha" name="senha" type="password" required>
-        </p>
-        <p>
-            <label for="confirmar_senha">Confirme a senha</label>
-            <input id="confirmar_senha" name="confirmar_senha" type="password" required>
-        </p>
 
-        <button type="submit">Cadastrar</button>
-    </form>
+    </div>
 
-    <p><a href="index.php?acao=login">Voltar para o login</a></p>
 </body>
 </html>

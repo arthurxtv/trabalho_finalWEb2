@@ -3,60 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalhes do item</title>
+    <title>Fitness Hub | Detalhes da atividade</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 
-    <h1>Detalhes da atividade</h1>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-fitness">
+        <div class="container py-2">
+            <a class="navbar-brand marca" href="index.php?acao=home">
+                <i class="bi bi-activity"></i>
+                FITNESS HUB
+            </a>
 
-    <h2>
-        <?= htmlspecialchars($item['atividade'], ENT_QUOTES, 'UTF-8') ?>
-    </h2>
+            <form method="post" action="index.php?acao=logout">
+                <button type="submit" class="btn btn-sair">
+                    <i class="bi bi-box-arrow-right me-1"></i>
+                    Sair
+                </button>
+            </form>
+        </div>
+    </nav>
 
-    <p>
-        <strong>Modalidade:</strong>
-        <?= htmlspecialchars($item['modalidade'], ENT_QUOTES, 'UTF-8') ?>
-    </p>
+    <section class="hero hero-pagina">
+        <div class="container">
+            <a class="link-voltar" href="index.php?acao=catalogo">
+                <i class="bi bi-arrow-left"></i> Voltar ao catálogo
+            </a>
 
-    <p>
-        <strong>Quantidade de vagas:</strong>
-        <?= (int) $item['vagas'] ?>
-    </p>
+            <h1 class="mt-3">
+                <span class="destaque"><?= htmlspecialchars($item['atividade'], ENT_QUOTES, 'UTF-8') ?></span>
+            </h1>
 
-    <p>
-        <strong>Preço:</strong>
-        R$ <?= number_format((float) $item['preco'], 2, ',', '.') ?>
-    </p>
+            <p class="text-white-50 mb-0">Detalhes da atividade</p>
+        </div>
+    </section>
 
-    <hr>
+    <main class="container conteudo">
 
-    <h2>Solicitar atividade</h2>
+        <div class="row g-4">
 
-    <form method="post" action="index.php?acao=solicitar_item">
+            <div class="col-12 col-md-6">
+                <div class="card-funcionalidade">
 
-        <input
-            type="hidden"
-            name="item_id"
-            value="<?= (int) $item['id'] ?>"
-        >
+                    <div class="icone-card">
+                        <i class="bi bi-lightning-charge"></i>
+                    </div>
 
-        <label for="quantidade">Quantidade:</label>
+                    <h3>Informações</h3>
 
-        <input
-            type="number"
-            id="quantidade"
-            name="quantidade"
-            min="1"
-            required
-        >
+                    <p class="mb-3">
+                        <span class="badge-modalidade">
+                            <?= htmlspecialchars($item['modalidade'], ENT_QUOTES, 'UTF-8') ?>
+                        </span>
+                    </p>
 
-        <button type="submit">Realizar solicitação</button>
+                    <p class="info-linha">
+                        <i class="bi bi-people me-1"></i>
+                        <strong>Quantidade de vagas:</strong>
+                        <?= (int) $item['vagas'] ?>
+                    </p>
 
-    </form>
+                    <p class="info-linha mb-1">
+                        <i class="bi bi-tag me-1"></i>
+                        <strong>Preço:</strong>
+                    </p>
 
-    <p>
-        <a href="index.php?acao=catalogo">Voltar ao catálogo</a>
-    </p>
+                    <p class="preco mb-0">
+                        R$ <?= number_format((float) $item['preco'], 2, ',', '.') ?>
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <div class="card-funcionalidade">
+
+                    <div class="icone-card">
+                        <i class="bi bi-clipboard-check"></i>
+                    </div>
+
+                    <h3>Solicitar atividade</h3>
+
+                    <form method="post" action="index.php?acao=solicitar_item" class="mt-3">
+
+                        <input type="hidden" name="item_id" value="<?= (int) $item['id'] ?>">
+
+                        <div class="mb-4">
+                            <label class="form-label" for="quantidade">Quantidade</label>
+                            <input
+                                class="form-control"
+                                type="number"
+                                id="quantidade"
+                                name="quantidade"
+                                min="1"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="btn-acessar">
+                            Realizar solicitação
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="container text-center rodape">
+        <p class="mb-0">
+            Fitness Hub &copy; <?= date('Y') ?>.
+            Todos os direitos reservados.
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
