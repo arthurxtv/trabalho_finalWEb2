@@ -24,7 +24,8 @@ spl_autoload_register(function ($classe) {
 });
 
 $usuarioController = new UsuarioController($pdo);
-$ItemController = new ItemController($pdo);
+$itemController = new ItemController($pdo);
+
 
 // Identificar ação solicitada
 $acao = $_GET['acao'] ?? 'login';
@@ -57,24 +58,32 @@ switch ($acao) {
         break;
 
     case 'itens':
-        $ItemController->listar();
+        $itemController->listar();
         break;
 
     case 'novo_item':
-        $ItemController->formulario();
+        $itemController->formulario();
         break;
 
     case 'editar_item':
-        $ItemController->editar();
+        $itemController->editar();
         break;
 
     case 'salvar_item':
-        $ItemController->salvar();
-        break;  
+        $itemController->salvar();
+        break;
 
     case 'excluir_item':
-        $ItemController->excluir();
-        break;  
+        $itemController->excluir();
+        break; 
+        
+    case 'catalogo':
+        $itemController->catalogo();
+        break;
+
+    case 'detalhes_item':
+        $itemController->detalhes();
+        break;
 
     default:
         http_response_code(404);

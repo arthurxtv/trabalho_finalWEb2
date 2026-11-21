@@ -73,7 +73,7 @@ class ItemController extends Controller
             $this->redirecionar('itens');
         }
 
-        // Validar ID (vazio significa cadastro novo)
+        // Valida ID (se vazio, significa cadastro novo)
         $idRecebido = trim((string) ($_POST['id'] ?? ''));
         $id = null;
 
@@ -86,7 +86,7 @@ class ItemController extends Controller
             }
         }
 
-        // Receber dados do formulário
+        // Recebe os dados do formulário
         $atividade = trim((string) ($_POST['atividade'] ?? ''));
         $modalidade = trim((string) ($_POST['modalidade'] ?? ''));
 
@@ -100,7 +100,7 @@ class ItemController extends Controller
             FILTER_VALIDATE_FLOAT
         );
 
-        // Validar campos
+        // Valida os campos
         if (
             $atividade === ''
             || $modalidade === ''
@@ -117,7 +117,7 @@ class ItemController extends Controller
 
         try {
             if ($id !== null) {
-                // Atualizar item existente
+                // Atualiza um item existente
                 $this->itemModel->atualizar(
                     $id,
                     $atividade,
@@ -126,7 +126,7 @@ class ItemController extends Controller
                     $preco
                 );
             } else {
-                // Cadastrar novo item
+                // Cadastra um item novo
                 $this->itemModel->cadastrar(
                     $atividade,
                     $modalidade,
@@ -171,5 +171,46 @@ class ItemController extends Controller
         }
 
         $this->redirecionar('itens');
+    }
+
+    public function catalogo(): void
+    {
+        $this->exigirPerfil('cliente');
+
+        $itens = $this->itemModel->listar();
+
+        $this->render('catalogo_itens', [
+            'itens' => $itens
+        ]);
+    }
+
+    public function detalhes(): void
+    {
+        $this->exigirPerfil('cliente');
+
+        $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+        if (!$id || $id < 1) {
+            $this->redirecionar('catalogo');
+        }
+
+        $itens = $this->itemModel->listar();
+        $itemEncontrado = null;
+
+        foreach ($itens as $registro) {
+            if ((int) $registro['id'] === $id) {
+                $itemEncontrado = $registro;
+                break;
+            }
+        }
+
+        if (!$itemEncontrado) {
+            http_response_code(404);
+            exit('Item não encontrado.');
+        }
+
+        $this->render('detalhes_item', [
+            'item' => $itemEncontrado
+        ]);
     }
 }
