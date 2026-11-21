@@ -207,6 +207,34 @@ body {
     padding: 6px 16px;
 }
 
+.btn-aprovar,
+.btn-recusar {
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-weight: 700;
+    font-size: .85rem;
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+.btn-aprovar {
+    background-color: #2E9B4E;
+}
+
+.btn-aprovar:hover {
+    background-color: #237A3D;
+}
+
+.btn-recusar {
+    background-color: #D92D20;
+}
+
+.btn-recusar:hover {
+    background-color: #B42318;
+}
+
 .tabela-fitness {
     margin-bottom: 0;
 }

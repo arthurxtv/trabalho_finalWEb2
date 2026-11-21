@@ -85,27 +85,20 @@
                         <i class="bi bi-clipboard-check"></i>
                     </div>
 
-                    <h3>Solicitar atividade</h3>
+                    <h3>Solicitar vaga</h3>
 
-                    <form method="post" action="index.php?acao=solicitar_item" class="mt-3">
+                    <p class="info-linha">
+                        Garanta uma vaga nesta atividade com um clique.
+                    </p>
+
+                    <form method="post" action="index.php?acao=solicitar_item" class="mt-4">
 
                         <input type="hidden" name="item_id" value="<?= (int) $item['id'] ?>">
-
-                        <div class="mb-4">
-                            <label class="form-label" for="quantidade">Quantidade</label>
-                            <input
-                                class="form-control"
-                                type="number"
-                                id="quantidade"
-                                name="quantidade"
-                                min="1"
-                                required
-                            >
-                        </div>
+                        <input type="hidden" name="quantidade" value="1">
 
                         <button type="submit" class="btn-acessar">
-                            Realizar solicitação
-                            <i class="bi bi-arrow-right ms-1"></i>
+                            <i class="bi bi-plus-lg me-1"></i>
+                            Solicitar vaga
                         </button>
 
                     </form>

@@ -84,7 +84,7 @@ unset($_SESSION['sucesso_solicitacao'], $_SESSION['erro_solicitacao']);
                                 <th>Quantidade</th>
                                 <th>Data</th>
                                 <th>Status</th>
-                                <th>Alterar status</th>
+                                <th>Ações</th>
                             </tr>
                         </thead>
 
@@ -114,34 +114,57 @@ unset($_SESSION['sucesso_solicitacao'], $_SESSION['erro_solicitacao']);
                                     </td>
 
                                     <td>
-                                        <form method="post" action="index.php?acao=alterar_status_solicitacao" class="d-flex gap-2">
+                                        <?php if ($solicitacao['status'] === 'Pendente'): ?>
 
-                                            <input
-                                                type="hidden"
-                                                name="id"
-                                                value="<?= (int) $solicitacao['id'] ?>"
+                                            <div class="d-flex gap-2">
+                                                <form method="post" action="index.php?acao=alterar_status_solicitacao">
+                                                    <input type="hidden" name="id" value="<?= (int) $solicitacao['id'] ?>">
+                                                    <input type="hidden" name="status" value="Aprovada">
+                                                    <button type="submit" class="btn-aprovar">
+                                                        <i class="bi bi-check-lg me-1"></i>Aprovar
+                                                    </button>
+                                                </form>
+
+                                                <form method="post" action="index.php?acao=alterar_status_solicitacao">
+                                                    <input type="hidden" name="id" value="<?= (int) $solicitacao['id'] ?>">
+                                                    <input type="hidden" name="status" value="Cancelada">
+                                                    <button type="submit" class="btn-recusar">
+                                                        <i class="bi bi-x-lg me-1"></i>Recusar
+                                                    </button>
+                                                </form>
+                                            </div>
+
+                                        <?php else: ?>
+
+                                            <button
+                                                type="button"
+                                                class="btn-secundario btn-pequeno"
+                                                data-bs-toggle="collapse"
+                                                data-bs-target="#alterar-<?= (int) $solicitacao['id'] ?>"
+                                                aria-expanded="false"
                                             >
+                                                <i class="bi bi-arrow-repeat me-1"></i>Alterar status
+                                            </button>
 
-                                            <select name="status" class="form-select form-select-sm" required>
-                                                <option value="Pendente"
-                                                    <?= $solicitacao['status'] === 'Pendente' ? 'selected' : '' ?>>
-                                                    Pendente
-                                                </option>
+                                            <div class="collapse mt-2" id="alterar-<?= (int) $solicitacao['id'] ?>">
+                                                <form method="post" action="index.php?acao=alterar_status_solicitacao">
+                                                    <input type="hidden" name="id" value="<?= (int) $solicitacao['id'] ?>">
 
-                                                <option value="Aprovada"
-                                                    <?= $solicitacao['status'] === 'Aprovada' ? 'selected' : '' ?>>
-                                                    Aprovada
-                                                </option>
+                                                    <?php if ($solicitacao['status'] === 'Aprovada'): ?>
+                                                        <input type="hidden" name="status" value="Cancelada">
+                                                        <button type="submit" class="btn-recusar">
+                                                            <i class="bi bi-x-lg me-1"></i>Recusar
+                                                        </button>
+                                                    <?php else: ?>
+                                                        <input type="hidden" name="status" value="Aprovada">
+                                                        <button type="submit" class="btn-aprovar">
+                                                            <i class="bi bi-check-lg me-1"></i>Aprovar
+                                                        </button>
+                                                    <?php endif; ?>
+                                                </form>
+                                            </div>
 
-                                                <option value="Cancelada"
-                                                    <?= $solicitacao['status'] === 'Cancelada' ? 'selected' : '' ?>>
-                                                    Cancelada
-                                                </option>
-                                            </select>
-
-                                            <button type="submit" class="btn-acessar btn-pequeno">Atualizar</button>
-
-                                        </form>
+                                        <?php endif; ?>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
