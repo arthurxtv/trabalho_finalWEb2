@@ -25,6 +25,7 @@ spl_autoload_register(function ($classe) {
 
 $usuarioController = new UsuarioController($pdo);
 $itemController = new ItemController($pdo);
+$solicitacaoController = new SolicitacaoController($pdo);
 
 
 // Identificar ação solicitada
@@ -83,6 +84,26 @@ switch ($acao) {
 
     case 'detalhes_item':
         $itemController->detalhes();
+        break;
+
+    case 'solicitar_item':
+        $solicitacaoController->solicitar();
+        break;
+
+    case 'minhas_solicitacoes':
+        $solicitacaoController->minhasSolicitacoes();
+        break;
+
+    case 'cancelar_solicitacao':
+        $solicitacaoController->cancelar();
+        break;
+
+    case 'solicitacoes':
+        $solicitacaoController->listarTodas();
+        break;
+
+    case 'alterar_status_solicitacao':
+        $solicitacaoController->alterarStatus();
         break;
 
     default:

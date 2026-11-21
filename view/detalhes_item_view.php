@@ -28,6 +28,32 @@
         R$ <?= number_format((float) $item['preco'], 2, ',', '.') ?>
     </p>
 
+    <hr>
+
+    <h2>Solicitar atividade</h2>
+
+    <form method="post" action="index.php?acao=solicitar_item">
+
+        <input
+            type="hidden"
+            name="item_id"
+            value="<?= (int) $item['id'] ?>"
+        >
+
+        <label for="quantidade">Quantidade:</label>
+
+        <input
+            type="number"
+            id="quantidade"
+            name="quantidade"
+            min="1"
+            required
+        >
+
+        <button type="submit">Realizar solicitação</button>
+
+    </form>
+
     <p>
         <a href="index.php?acao=catalogo">Voltar ao catálogo</a>
     </p>
