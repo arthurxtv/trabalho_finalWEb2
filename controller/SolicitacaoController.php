@@ -19,21 +19,26 @@ class SolicitacaoController extends Controller
         }
 
         $itemId = filter_input(INPUT_POST, 'item_id', FILTER_VALIDATE_INT);
-        $quantidade = filter_input(INPUT_POST, 'quantidade', FILTER_VALIDATE_INT);
+        $quantidade = 1;
 
-        if (!$itemId || $itemId < 1 || !$quantidade || $quantidade < 1) {
-            $_SESSION['erro_solicitacao'] = 'Informe uma quantidade válida.';
+        if (!$itemId || $itemId < 1) {
+            $_SESSION['erro_solicitacao'] = 'Atividade inválida.';
             $this->redirecionar('catalogo');
         }
 
         try {
-            $this->solicitacaoModel->solicitacao(
+            $registrada = $this->solicitacaoModel->solicitacao(
                 (int) $_SESSION['usuario_id'],
                 $itemId,
                 $quantidade
             );
 
-            $_SESSION['sucesso_solicitacao'] = 'Solicitação realizada com sucesso!';
+            if ($registrada) {
+                $_SESSION['sucesso_solicitacao'] = 'Solicitação realizada com sucesso!';
+            } else {
+                $_SESSION['erro_solicitacao'] = 'Esta atividade não possui vagas disponíveis.';
+                $this->redirecionar('catalogo');
+            }
         } catch (PDOException $e) {
             error_log($e->getMessage());
             $_SESSION['erro_solicitacao'] = 'Não foi possível realizar a solicitação.';
@@ -130,6 +135,8 @@ class SolicitacaoController extends Controller
             } else {
                 $_SESSION['erro_solicitacao'] = 'O status não foi alterado. Verifique a solicitação.';
             }
+        } catch (RuntimeException $e) {
+            $_SESSION['erro_solicitacao'] = $e->getMessage();
         } catch (PDOException $e) {
             error_log($e->getMessage());
             $_SESSION['erro_solicitacao'] = 'Não foi possível atualizar o status.';

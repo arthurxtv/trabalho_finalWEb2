@@ -96,10 +96,16 @@
                         <input type="hidden" name="item_id" value="<?= (int) $item['id'] ?>">
                         <input type="hidden" name="quantidade" value="1">
 
-                        <button type="submit" class="btn-acessar">
-                            <i class="bi bi-plus-lg me-1"></i>
-                            Solicitar vaga
-                        </button>
+                        <?php if ((int) $item['vagas'] > 0): ?>
+                            <button type="submit" class="btn-acessar">
+                                <i class="bi bi-plus-lg me-1"></i>
+                                Solicitar vaga
+                            </button>
+                        <?php else: ?>
+                            <button type="button" class="btn-secundario" disabled>
+                                Sem vagas disponíveis
+                            </button>
+                        <?php endif; ?>
 
                     </form>
 

@@ -8,6 +8,14 @@ class SolicitacaoModel extends Model
         $item_id,
         $quantidade
     ): bool {
+        $stmtVagas = $this->pdo->prepare("SELECT vagas FROM itens WHERE id = :id");
+        $stmtVagas->execute(['id' => $item_id]);
+        $vagas = $stmtVagas->fetchColumn();
+
+        if ($vagas === false || (int) $vagas < $quantidade) {
+            return false;
+        }
+
         $sql = "INSERT INTO solicitacoes (usuario_id, item_id, quantidade) VALUES (:usuario_id, :item_id, :quantidade)";
         $stmt = $this->pdo->prepare($sql);
         return $stmt->execute([
@@ -49,12 +57,51 @@ class SolicitacaoModel extends Model
         if (!in_array($status, $statusPermitidos, true)) {
             return false;
         }
-        $sql = "UPDATE solicitacoes SET status = :status WHERE id = :id";
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([
-            ':id' => $id,
-            ':status' => $status
-        ]);
-        return $stmt->rowCount() === 1;
+
+        $this->pdo->beginTransaction();
+
+        try {
+            $stmt = $this->pdo->prepare("SELECT status, item_id, quantidade FROM solicitacoes WHERE id = :id FOR UPDATE");
+            $stmt->execute([':id' => $id]);
+            $atual = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$atual || $atual['status'] === $status) {
+                $this->pdo->rollBack();
+                return false;
+            }
+
+            if ($status === 'Aprovada') {
+                $stmt = $this->pdo->prepare("UPDATE itens SET vagas = vagas - :quantidade WHERE id = :item_id AND vagas >= :quantidade");
+                $stmt->execute([
+                    ':quantidade' => $atual['quantidade'],
+                    ':item_id' => $atual['item_id']
+                ]);
+
+                if ($stmt->rowCount() !== 1) {
+                    $this->pdo->rollBack();
+                    throw new RuntimeException('Não há vagas disponíveis para aprovar esta solicitação.');
+                }
+            } elseif ($atual['status'] === 'Aprovada') {
+                $stmt = $this->pdo->prepare("UPDATE itens SET vagas = vagas + :quantidade WHERE id = :item_id");
+                $stmt->execute([
+                    ':quantidade' => $atual['quantidade'],
+                    ':item_id' => $atual['item_id']
+                ]);
+            }
+
+            $stmt = $this->pdo->prepare("UPDATE solicitacoes SET status = :status WHERE id = :id");
+            $stmt->execute([
+                ':id' => $id,
+                ':status' => $status
+            ]);
+
+            $this->pdo->commit();
+            return true;
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $e;
+        }
     }
 }
