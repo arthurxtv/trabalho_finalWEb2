@@ -1,32 +1,33 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <base href="<?= htmlspecialchars(BASE_URL) ?>">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fitness Hub | Detalhes da atividade</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/estilo.css?v=2">
 </head>
 <body>
 
     <nav class="navbar navbar-expand-lg navbar-dark navbar-fitness">
         <div class="container py-2">
-            <a class="navbar-brand marca" href="index.php?acao=home">
+            <a class="navbar-brand marca" href="<?= htmlspecialchars(rota('home')) ?>">
                 <i class="bi bi-activity"></i>
                 FITNESS HUB
             </a>
 
             <?php if ($logado): ?>
-                <form method="post" action="index.php?acao=logout">
+                <form method="post" action="<?= htmlspecialchars(rota('logout')) ?>">
                     <button type="submit" class="btn btn-sair">
                         <i class="bi bi-box-arrow-right me-1"></i>
                         Sair
                     </button>
                 </form>
             <?php else: ?>
-                <a href="index.php?acao=login" class="btn btn-sair">
+                <a href="<?= htmlspecialchars(rota('login')) ?>" class="btn btn-sair">
                     <i class="bi bi-box-arrow-in-right me-1"></i>
                     Entrar
                 </a>
@@ -36,7 +37,7 @@
 
     <section class="hero hero-pagina">
         <div class="container">
-            <a class="link-voltar" href="index.php?acao=catalogo">
+            <a class="link-voltar" href="<?= htmlspecialchars(rota('catalogo')) ?>">
                 <i class="bi bi-arrow-left"></i> Voltar ao catálogo
             </a>
 
@@ -100,14 +101,14 @@
 
                     <?php if (!$logado): ?>
 
-                        <a href="index.php?acao=login" class="btn-acessar mt-4">
+                        <a href="<?= htmlspecialchars(rota('login')) ?>" class="btn-acessar mt-4">
                             Entrar para solicitar
                             <i class="bi bi-arrow-right ms-1"></i>
                         </a>
 
                     <?php else: ?>
 
-                    <form method="post" action="index.php?acao=solicitar_item" class="mt-4">
+                    <form method="post" action="<?= htmlspecialchars(rota('solicitar_item')) ?>" class="mt-4">
 
                         <input type="hidden" name="item_id" value="<?= (int) $item['id'] ?>">
                         <input type="hidden" name="quantidade" value="1">

@@ -7,6 +7,7 @@ $perfilExibicao = htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8');
 <html lang="pt-BR">
 
 <head>
+    <base href="<?= htmlspecialchars(BASE_URL) ?>">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -24,7 +25,7 @@ $perfilExibicao = htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8');
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     >
 
-    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/estilo.css?v=2">
 </head>
 
 <body>
@@ -33,12 +34,12 @@ $perfilExibicao = htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8');
     <nav class="navbar navbar-expand-lg navbar-dark navbar-fitness">
         <div class="container py-2">
 
-            <a class="navbar-brand marca" href="index.php?acao=home">
+            <a class="navbar-brand marca" href="<?= htmlspecialchars(rota('home')) ?>">
                 <i class="bi bi-activity"></i>
                 FITNESS HUB
             </a>
 
-            <form method="post" action="index.php?acao=logout">
+            <form method="post" action="<?= htmlspecialchars(rota('logout')) ?>">
                 <button type="submit" class="btn btn-sair">
                     <i class="bi bi-box-arrow-right me-1"></i>
                     Sair
@@ -104,7 +105,7 @@ $perfilExibicao = htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8');
                             consulte preços e conheça as modalidades.
                         </p>
 
-                        <a href="index.php?acao=catalogo"
+                        <a href="<?= htmlspecialchars(rota('catalogo')) ?>"
                            class="btn-acessar">
                             Acessar catálogo
                             <i class="bi bi-arrow-right ms-1"></i>
@@ -128,7 +129,7 @@ $perfilExibicao = htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8');
                             os respectivos status.
                         </p>
 
-                        <a href="index.php?acao=minhas_solicitacoes"
+                        <a href="<?= htmlspecialchars(rota('minhas_solicitacoes')) ?>"
                            class="btn-acessar">
                             Ver solicitações
                             <i class="bi bi-arrow-right ms-1"></i>
@@ -154,7 +155,7 @@ $perfilExibicao = htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8');
                             as atividades disponíveis.
                         </p>
 
-                        <a href="index.php?acao=itens"
+                        <a href="<?= htmlspecialchars(rota('itens')) ?>"
                            class="btn-acessar">
                             Gerenciar itens
                             <i class="bi bi-arrow-right ms-1"></i>
@@ -178,7 +179,7 @@ $perfilExibicao = htmlspecialchars($perfil, ENT_QUOTES, 'UTF-8');
                             e atualize seus status.
                         </p>
 
-                        <a href="index.php?acao=solicitacoes"
+                        <a href="<?= htmlspecialchars(rota('solicitacoes')) ?>"
                            class="btn-acessar">
                             Ver solicitações
                             <i class="bi bi-arrow-right ms-1"></i>

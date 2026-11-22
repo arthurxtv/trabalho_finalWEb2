@@ -10,8 +10,7 @@ abstract class Controller
 
     protected function redirecionar(string $acao): void
     {
-        header('Location: index.php?acao=' . rawurlencode($acao));
-        exit;
+        header('Location: ' . BASE_URL . rota($acao));        exit;
     }
 
     protected function exigirLogin(): void

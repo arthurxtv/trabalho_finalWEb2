@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <base href="<?= htmlspecialchars(BASE_URL) ?>">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fitness Hub | Cadastro</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/estilo.css?v=2">
 </head>
 <body class="auth-body">
 
@@ -35,7 +36,7 @@
             </div>
         <?php endif; ?>
 
-        <form method="post" action="index.php?acao=registrar">
+        <form method="post" action="<?= htmlspecialchars(rota('registrar')) ?>">
             <div class="mb-3">
                 <label class="form-label" for="nome">Nome</label>
                 <input class="form-control" id="nome" name="nome" type="text" value="<?= htmlspecialchars($campos['nome'] ?? '') ?>" required>
@@ -63,7 +64,7 @@
         </form>
 
         <p class="text-center mt-4 mb-0">
-            <a class="auth-link" href="index.php?acao=login">
+            <a class="auth-link" href="<?= htmlspecialchars(rota('login')) ?>">
                 <i class="bi bi-arrow-left"></i> Voltar para o login
             </a>
         </p>
